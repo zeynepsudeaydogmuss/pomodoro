@@ -1,0 +1,16 @@
+{
+  "name": "KPSS Odak Pomodoro",
+  "short_name": "KPSS Odak",
+  "description": "KPSS öğrencileri için şık ve kullanışlı Pomodoro sayacı.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#8b5cf6",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3062/3062063.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

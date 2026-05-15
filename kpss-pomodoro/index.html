@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPSS Pomodoro - Odaklan ve Başar</title>
+    <meta name="description" content="KPSS öğrencileri için özel tasarlanmış, ders takipli ve şık Pomodoro sayacı.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#8b5cf6">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Dersler -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <i data-lucide="graduation-cap"></i>
+                <span>KPSS Odak</span>
+            </div>
+            
+            <nav class="subjects-nav">
+                <h3>Derslerim</h3>
+                <ul id="subject-list">
+                    <li class="active" data-subject="all">
+                        <i data-lucide="layout-grid"></i> Tüm Dersler
+                    </li>
+                    <li data-subject="tarih">
+                        <i data-lucide="history"></i> Tarih
+                    </li>
+                    <li data-subject="cografya">
+                        <i data-lucide="map"></i> Coğrafya
+                    </li>
+                    <li data-subject="vatandaslik">
+                        <i data-lucide="shield-check"></i> Vatandaşlık
+                    </li>
+                    <li data-subject="turkce">
+                        <i data-lucide="languages"></i> Türkçe
+                    </li>
+                    <li data-subject="matematik">
+                        <i data-lucide="calculator"></i> Matematik
+                    </li>
+                    <li data-subject="guncel">
+                        <i data-lucide="newspaper"></i> Güncel Bilgiler
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="stats-card glass-inner">
+                <h4>Haftalık İlerleme</h4>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 0%;"></div>
+                </div>
+                <p>0 / 0 Görev Tamamlandı</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-info">
+                    <h1 id="current-subject-title">Tüm Dersler</h1>
+                    <p id="current-date"></p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn glass" id="focus-mode-btn" title="Odak Modu">
+                        <i data-lucide="maximize"></i>
+                    </button>
+                    <button class="icon-btn glass" id="settings-btn">
+                        <i data-lucide="settings"></i>
+                    </button>
+                </div>
+            </header>
+
+            <section class="timer-section glass">
+                <div class="timer-modes">
+                    <button class="mode-btn active" data-mode="pomodoro">Pomodoro</button>
+                    <button class="mode-btn" data-mode="shortBreak">Kısa Mola</button>
+                    <button class="mode-btn" data-mode="longBreak">Uzun Mola</button>
+                    <button class="mode-btn exam-mode-btn" data-mode="exam">Sınav Modu</button>
+                </div>
+                
+                <div id="exam-setup" class="exam-setup hidden glass-inner">
+                    <label>Sınav Süresi (Dakika):</label>
+                    <div class="exam-presets">
+                        <button class="preset-btn" data-mins="130">Genel (130 dk)</button>
+                        <button class="preset-btn" data-mins="120">Alan (120 dk)</button>
+                    </div>
+                    <input type="number" id="custom-exam-mins" value="120" min="1" max="300">
+                </div>
+
+                <div class="timer-display">
+                    <span id="timer-minutes">25</span>:<span id="timer-seconds">00</span>
+                </div>
+                <div class="timer-controls">
+                    <button id="start-btn" class="primary-btn">BAŞLAT</button>
+                    <button id="reset-btn" class="secondary-btn"><i data-lucide="rotate-ccw"></i></button>
+                </div>
+            </section>
+
+            <section class="tasks-section glass">
+                <div class="section-header">
+                    <h2>Görev Listesi</h2>
+                    <button id="add-task-btn" class="add-btn">
+                        <i data-lucide="plus"></i> Yeni Görev
+                    </button>
+                </div>
+                
+                <div id="task-input-container" class="task-input-container hidden glass-inner">
+                    <input type="text" id="task-input" placeholder="Ne çalışacaksın?">
+                    <select id="task-subject-select">
+                        <option value="tarih">Tarih</option>
+                        <option value="cografya">Coğrafya</option>
+                        <option value="vatandaslik">Vatandaşlık</option>
+                        <option value="turkce">Türkçe</option>
+                        <option value="matematik">Matematik</option>
+                        <option value="guncel">Güncel Bilgiler</option>
+                    </select>
+                    <button id="save-task-btn">Ekle</button>
+                </div>
+
+                <ul id="task-list" class="task-list">
+                    <!-- Tasks will be injected here -->
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
